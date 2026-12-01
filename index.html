@@ -1274,7 +1274,7 @@ function merge(r,m){
 
 function nextSlot(placed){
   for(let k=0;k<90;k++){
-    const angle=-2.35+k*2.39996,radius=10.3+(k%3)*1.3;
+    const angle=-2.35+k*2.39996,radius=11.2+(k%3)*1.2;
     const x=Math.round(Math.cos(angle)*radius*100)/100;
     const z=Math.round(Math.sin(angle)*radius*.97*100)/100;
     if((x/15.2)**2+(z/16.2)**2>.82)continue;
@@ -1291,7 +1291,7 @@ function pruneWoods(){
   for(const home of homes){
     if(!home.member)continue;
     for(let i=woods.length-1;i>=0;i--){
-      if(Math.hypot(woods[i].x-home.x,woods[i].z-home.z)<2.9)woods.splice(i,1);
+      if(Math.hypot(woods[i].x-home.x,woods[i].z-home.z)<3.7)woods.splice(i,1);
     }
   }
 }
