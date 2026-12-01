@@ -1531,8 +1531,8 @@ function boot(){
     const r=ensure(vid);
     if(inviterName&&!(r.members||[]).some(m=>m.id!==ME))merge(r,{v:1,id:'seed:'+vid,name:inviterName,color:inviterColor,at:0,seed:true});
     save();rebuild();
+    if(document.body.classList.contains('shopping'))by('exitShop').click();
     if(!(r.members||[]).some(m=>m.id===ME)){
-      if(document.body.classList.contains('shopping'))by('exitShop').click();
       openJoin({v:vid,name:inviterName,color:inviterColor});
     }else{
       scrubUrl();
