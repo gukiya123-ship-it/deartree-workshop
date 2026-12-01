@@ -1,0 +1,20 @@
+{
+  "name": "디어트리 · 눈빛 숲마을",
+  "short_name": "디어트리",
+  "description": "초대 링크로 친구의 트리를 내 마을에 함께 심는 눈빛 숲마을. 장식 공방에서 트리를 꾸미고 스노우볼 사진을 남겨요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#213e51",
+  "theme_color": "#213e51",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
