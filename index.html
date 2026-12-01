@@ -1436,12 +1436,14 @@ function listen(){
   }catch{}
 }
 
+const PUBLIC_BASE='https://gukiya123-ship-it.github.io/deartree-workshop/';
 function inviteUrl(){
   const r=rec();if(!r?.id)return '';
   const p=new URLSearchParams({v:r.id});
   if(db.profile.name)p.set('n',db.profile.name);
   p.set('c',color(db.profile.color));
-  return location.origin+location.pathname+'?'+p.toString();
+  const here=/^https?:$/.test(location.protocol)&&location.origin!=='null'?location.origin+location.pathname:PUBLIC_BASE;
+  return here+'?'+p.toString();
 }
 function renderPeople(){
   const box=$('invitePeople');if(!box)return;
