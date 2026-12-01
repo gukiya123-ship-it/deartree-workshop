@@ -1273,15 +1273,31 @@ function merge(r,m){
 }
 
 function nextSlot(placed){
+  const others=placed.filter(h=>!h.me);
+  let best=null,bestScore=-Infinity;
+  for(const radius of [11.4,12.6,13.8]){
+    for(let i=0;i<36;i++){
+      const angle=-Math.PI/2+i*Math.PI/18;
+      const x=Math.round(Math.cos(angle)*radius*100)/100;
+      const z=Math.round(Math.sin(angle)*radius*.97*100)/100;
+      if((x/15.2)**2+(z/16.2)**2>.84)continue;
+      if(pond&&Math.hypot((x-pond.x)/(pond.rx*1.7),(z-pond.z)/(pond.rz*1.7))<1.1)continue;
+      if(Math.hypot(x-bench.x,z-bench.z)<2.4||Math.hypot(x-mailbox.x,z-mailbox.z)<2.4)continue;
+      if(woods.some(t=>Math.hypot(t.x-x,t.z-z)<t.size*.5+.8))continue;
+      const near=others.length?Math.min(...others.map(h=>Math.hypot(h.x-x,h.z-z))):radius;
+      if(near<5.4)continue;
+      const score=near-radius*.04;
+      if(score>bestScore){bestScore=score;best=[x,z]}
+    }
+  }
+  if(best)return best;
   for(let k=0;k<90;k++){
-    const angle=-2.35+k*2.39996,radius=11.2+(k%3)*1.2;
+    const angle=-2.35+k*2.39996,radius=11.4+(k%3)*1.2;
     const x=Math.round(Math.cos(angle)*radius*100)/100;
     const z=Math.round(Math.sin(angle)*radius*.97*100)/100;
-    if((x/15.2)**2+(z/16.2)**2>.82)continue;
-    if(pond&&Math.hypot((x-pond.x)/(pond.rx*1.7),(z-pond.z)/(pond.rz*1.7))<1.1)continue;
+    if((x/15.2)**2+(z/16.2)**2>.84)continue;
     if(placed.some(h=>Math.hypot(h.x-x,h.z-z)<(h.me?6.4:6)))continue;
-    if(Math.hypot(x-bench.x,z-bench.z)<2.2||Math.hypot(x-mailbox.x,z-mailbox.z)<2.2)continue;
-    if(woods.some(t=>Math.hypot(t.x-x,t.z-z)<t.size*.5+.8))continue;
+    if(pond&&Math.hypot((x-pond.x)/(pond.rx*1.7),(z-pond.z)/(pond.rz*1.7))<1.1)continue;
     return [x,z];
   }
   const a=Math.random()*2*Math.PI,r=12.2;
